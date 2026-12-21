@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Profile Card Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>User Profile Card Generator</h1>
+    <p class="subtitle">Fill in the form and the server will return your profile card.</p>
+
+    <div class="layout">
+      <form id="profile-form" novalidate>
+        <div id="form-error" class="form-error" role="alert" hidden></div>
+
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Jane Doe" autocomplete="off">
+        <p class="field-error" id="name-error" role="alert"></p>
+
+        <label for="bio">Bio <span class="counter" id="bio-counter">0 / 200</span></label>
+        <textarea id="bio" name="bio" rows="4" placeholder="Tell us about yourself"></textarea>
+        <p class="field-error" id="bio-error" role="alert"></p>
+
+        <label for="image_url">Image URL</label>
+        <input id="image_url" name="image_url" type="text" placeholder="https://example.com/photo.jpg" autocomplete="off">
+        <p class="field-error" id="image_url-error" role="alert"></p>
+
+        <button type="submit" id="submit-btn">Generate Card</button>
+      </form>
+
+      <section id="card-area" aria-live="polite">
+        <p class="placeholder">Your profile card will appear here.</p>
+      </section>
+    </div>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
